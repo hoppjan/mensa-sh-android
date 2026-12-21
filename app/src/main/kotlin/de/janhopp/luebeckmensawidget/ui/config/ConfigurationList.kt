@@ -102,9 +102,6 @@ fun ConfigurationList(
         HorizontalDivider(modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
         SectionLabel(text = stringResource(R.string.settings_section_canteen))
         ListItem(
-            headlineContent = {
-                Text(text = stringResource(R.string.option_price_group))
-            },
             supportingContent = {
                 SingleChoiceSegmentedButtonRow(
                     modifier = Modifier.fillMaxWidth()
@@ -126,8 +123,10 @@ fun ConfigurationList(
                         }
                     }
                 }
-            }
-        )
+            },
+        ) {
+            Text(text = stringResource(R.string.option_price_group))
+        }
         OptionSwitch(
             text = stringResource(R.string.option_filter_deals),
             checked = widgetConfig.filterDeals,
@@ -151,12 +150,6 @@ fun ConfigurationList(
             }
         )
         ListItem(
-            headlineContent = {
-                Text(
-                    text = stringResource(R.string.option_location),
-                    modifier = Modifier.padding(bottom = 20.dp),
-                )
-            },
             supportingContent = {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -181,12 +174,14 @@ fun ConfigurationList(
                         )
                     }
                 }
-            }
-        )
-        ListItem(
-            headlineContent = {
-                Text(text = stringResource(R.string.option_diet_filter))
             },
+        ) {
+            Text(
+                text = stringResource(R.string.option_location),
+                modifier = Modifier.padding(bottom = 20.dp),
+            )
+        }
+        ListItem(
             supportingContent = {
                 SingleChoiceSegmentedButtonRow(
                     modifier = Modifier
@@ -217,15 +212,11 @@ fun ConfigurationList(
                         }
                     }
                 }
-            }
-        )
-        ListItem(
-            headlineContent = {
-                Text(
-                    text = stringResource(R.string.allergens),
-                    modifier = Modifier.padding(bottom = 20.dp),
-                )
             },
+        ) {
+            Text(text = stringResource(R.string.option_diet_filter))
+        }
+        ListItem(
             supportingContent = {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -250,8 +241,13 @@ fun ConfigurationList(
                         )
                     }
                 }
-            }
-        )
+            },
+        ) {
+            Text(
+                text = stringResource(R.string.allergens),
+                modifier = Modifier.padding(bottom = 20.dp),
+            )
+        }
         Spacer(modifier = Modifier.height(64.dp))
     }
 }

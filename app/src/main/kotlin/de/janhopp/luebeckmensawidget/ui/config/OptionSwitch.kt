@@ -15,16 +15,15 @@ fun OptionSwitch(
     onCheckedChange: (Boolean) -> Unit,
 ) {
     ListItem(
-        headlineContent = {
-            Text(text = text)
-        },
         trailingContent = {
             Switch(
                 checked = checked,
                 onCheckedChange = onCheckedChange
             )
-        }
-    )
+        },
+    ) {
+        Text(text = text)
+    }
 }
 
 @Preview

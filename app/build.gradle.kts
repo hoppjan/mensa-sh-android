@@ -7,7 +7,11 @@ plugins {
 
 android {
     namespace = "de.janhopp.luebeckmensawidget"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "de.janhopp.luebeckmensawidget"
