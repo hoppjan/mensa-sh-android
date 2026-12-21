@@ -47,7 +47,6 @@ import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.plus
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MensaMenuScreen(
     navController: NavHostController,
