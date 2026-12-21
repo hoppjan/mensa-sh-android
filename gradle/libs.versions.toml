@@ -1,6 +1,6 @@
 [versions]
 aboutLibraries = "14.2.1"
-androidGradlePlugin = "9.2.1"
+androidGradlePlugin = "9.5.3"
 appcompat = "1.7.1"
 composeBom = "2026.06.00"
 datastorePreferences = "1.2.1"
