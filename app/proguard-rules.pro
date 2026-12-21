@@ -20,3 +20,5 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 -dontwarn org.slf4j.impl.StaticLoggerBinder
+# kotlinx-datetime's JVM timezone formatter references this optional JDK class.
+-dontwarn java.time.zone.ZoneRulesProvider
