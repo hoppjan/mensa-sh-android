@@ -26,6 +26,7 @@ import de.janhopp.luebeckmensawidget.api.model.filterDeals
 import de.janhopp.luebeckmensawidget.api.model.formatPrice
 import de.janhopp.luebeckmensawidget.api.model.getFor
 import de.janhopp.luebeckmensawidget.ui.utils.resId
+import de.janhopp.luebeckmensawidget.ui.utils.stringRes
 import de.janhopp.luebeckmensawidget.widget.MensaWidgetConfig
 
 @Composable
@@ -41,47 +42,49 @@ fun MensaDayView(
     Column(
         modifier = modifier.fillMaxSize()
     ) {
-        if (mealsInSelectedLocations.isEmpty())
-            MensaErrorView(
-                imageRes = R.drawable.no_food,
-                errorMessage = stringResource(R.string.error_empty_menu),
-            )
-        else
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(vertical = 4.dp),
-            ) {
-                val meals = mealsInSelectedLocations
-                    .filterDeals(isEnabled = filterDeals)
-                    .filterByDiet(dietFilter)
-                val mealsByLocation = meals.groupBy { it.location }
-                items(mealsByLocation.keys.toList()) { location ->
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 4.dp)
-                            .background(
-                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
-                                shape = RoundedCornerShape(size = 16.dp),
-                            )
-                    ) {
-                        Text(
-                            text = location.name,
-                            modifier = Modifier
-                                .padding(start = 16.dp, top = 6.dp, bottom = 4.dp)
-                                .padding(top = 8.dp),
-                            color =  MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f),
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(vertical = 4.dp),
+        ) {
+            val meals = mealsInSelectedLocations
+                .filterDeals(isEnabled = filterDeals)
+                .filterByDiet(dietFilter)
+            val mealsByLocation = meals.groupBy { it.location.code }
+            items(locations.toList()) { location ->
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 4.dp)
+                        .background(
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
+                            shape = RoundedCornerShape(size = 16.dp),
                         )
-                        Column(modifier = Modifier.padding(horizontal = 4.dp)) {
-                            mealsByLocation[location]?.forEach { meal ->
+                ) {
+                    Text(
+                        text = location.stringRes(),
+                        modifier = Modifier
+                            .padding(start = 16.dp, top = 6.dp, bottom = 4.dp)
+                            .padding(top = 8.dp),
+                        color =  MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f),
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                    )
+
+                    Column(modifier = Modifier.padding(horizontal = 4.dp)) {
+                        val mealsAtLocation = mealsByLocation[location.code]
+                        if (mealsAtLocation.isNullOrEmpty())
+                            MensaErrorView(
+                                imageRes = R.drawable.no_food,
+                                errorMessage = stringResource(R.string.error_empty_menu),
+                            )
+                        else
+                            mealsAtLocation.forEach { meal ->
                                 MealView(meal, useEmoji, priceGroup, allergenCodes)
                             }
-                        }
                     }
                 }
             }
+        }
     }
 }
 
