@@ -9,7 +9,10 @@ import androidx.glance.LocalContext
 import androidx.glance.unit.ColorProvider
 
 @SuppressLint("RestrictedApi")
-fun Color.toColorFilter() = ColorFilter.tint(ColorProvider(color = this))
+fun Color.toColorProvider() = ColorProvider(color = this)
+
+@SuppressLint("RestrictedApi")
+fun Color.toColorFilter() = ColorFilter.tint(this.toColorProvider())
 
 @Composable
 fun glanceString(@StringRes resId: Int, vararg formatArgs: Any): String =

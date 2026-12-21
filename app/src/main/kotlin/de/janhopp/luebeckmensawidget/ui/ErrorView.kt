@@ -20,6 +20,7 @@ import androidx.glance.text.TextAlign
 import androidx.glance.text.TextDefaults
 import de.janhopp.luebeckmensawidget.R
 import de.janhopp.luebeckmensawidget.theme.toColorFilter
+import de.janhopp.luebeckmensawidget.theme.toColorProvider
 import de.janhopp.luebeckmensawidget.ui.activity.MensaDayActivity
 import de.janhopp.luebeckmensawidget.ui.components.StyledText
 
@@ -55,7 +56,10 @@ fun ErrorView(
                         .padding(all = 8.dp)
                         .clickable(actionStartActivity<MensaDayActivity>()),
                     style = TextDefaults.defaultTextStyle
-                        .copy(textAlign = TextAlign.Center),
+                        .copy(
+                            textAlign = TextAlign.Center,
+                            color = MaterialTheme.colorScheme.onBackground.toColorProvider(),
+                        ),
                 )
             }
         }
